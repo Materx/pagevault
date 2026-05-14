@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageVault – Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FBF8F4; color: #1A1A1A; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+    .navbar {
+      position: fixed; top:0; left:0; right:0; background: rgba(251,248,244,0.85);
+      backdrop-filter: blur(20px); border-bottom:1px solid rgba(0,0,0,0.05); z-index:1000;
+    }
+    .navbar .container { display:flex; justify-content:space-between; align-items:center; padding:18px 32px; max-width:1280px; }
+    .logo { font-size:1.8rem; font-weight:800; background:linear-gradient(135deg,#C5A55A,#E0C87A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .nav-links { display:flex; gap:32px; align-items:center; }
+    .nav-links a { color:#4A4A4A; text-decoration:none; font-weight:500; transition:0.2s; }
+    .nav-links a:hover, .nav-links a.active { color:#C5A55A; }
+    .nav-cta { background:#C5A55A; color:white; padding:10px 24px; border-radius:50px; font-weight:600; }
+    .page-header { padding:140px 0 40px; text-align:center; }
+    .page-header h1 { font-size:3rem; font-weight:800; color:#1A1A1A; }
+    .faq { margin-bottom:80px; }
+    .faq-item { border:1px solid rgba(0,0,0,0.05); border-radius:20px; padding:24px 28px; margin-bottom:16px; background:white; cursor:pointer; transition:0.3s; box-shadow:0 2px 8px rgba(0,0,0,0.02); }
+    .faq-item:hover { border-color:rgba(197,165,90,0.3); }
+    .faq-question { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.1rem; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s, padding 0.3s; color:#6B6B6B; font-weight:500; }
+    .faq-item.active .faq-answer { max-height:200px; padding-top:16px; }
+    .faq-icon { font-size:1.4rem; transition:0.3s; color:#C5A55A; }
+    .faq-item.active .faq-icon { transform:rotate(45deg); }
+    footer { text-align:center; padding:32px; color:#8A8A8A; border-top:1px solid rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">PageVault</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="support.html" class="active">Support</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="page-header">
+      <h1>We've got answers</h1>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-question">How long does a project take? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">First draft in 3-5 business days, then we iterate until you're 100% happy.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can you integrate with my email marketing? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Absolutely. Mailchimp, ConvertKit, HubSpot – we wire it all up.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I own the code? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">100%. Full source code and IP are yours. No lock-in, ever.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What if I need changes after launch? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">We offer 30 days of free post-launch support for minor tweaks.</div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 PageVault. Crafted for conversions.</footer>
+  <script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('active'));
+    });
+  </script>
+</body>
+</html>

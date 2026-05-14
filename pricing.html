@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageVault – Premium Pricing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FBF8F4; color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(251,248,244,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .navbar .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 32px;
+    }
+    .logo {
+      font-size: 1.8rem; font-weight: 800;
+      background: linear-gradient(135deg, #C5A55A, #E0C87A);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      color: #4A4A4A; text-decoration: none; font-weight: 500;
+      transition: color 0.2s; font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #C5A55A; }
+    .nav-cta {
+      background: #C5A55A; color: white; padding: 10px 24px;
+      border-radius: 50px; text-decoration: none; font-weight: 600;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: #B08D42; }
+    .page-header {
+      padding: 140px 0 40px; text-align: center;
+    }
+    .page-header h1 {
+      font-size: 3.5rem; font-weight: 800; letter-spacing: -1px;
+      color: #1A1A1A;
+    }
+    .page-header p { color: #6B6B6B; margin-top: 16px; font-weight: 500; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px; padding-bottom: 80px;
+    }
+    .pricing-card {
+      background: white; border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 32px; padding: 40px 32px; transition: all 0.4s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .pricing-card.popular {
+      border-color: rgba(197,165,90,0.4);
+      background: #FFFDF8;
+      box-shadow: 0 15px 35px rgba(197,165,90,0.1);
+    }
+    .popular-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: #C5A55A; color: white; padding: 6px 20px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .pricing-card { position: relative; }
+    .pricing-card h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+    .price {
+      font-size: 2.8rem; font-weight: 800; margin: 20px 0;
+      color: #C5A55A;
+    }
+    .price small { font-size: 1rem; color: #6B6B6B; }
+    .features-list { list-style: none; margin: 24px 0; }
+    .features-list li {
+      padding: 8px 0; color: #4A4A4A; display: flex; align-items: center;
+      gap: 10px; font-weight: 500;
+    }
+    .features-list li::before { content: "✓"; color: #C5A55A; font-weight: 800; }
+    .cta-btn {
+      display: block; text-align: center; background: #C5A55A;
+      color: white; padding: 14px; border-radius: 16px; text-decoration: none;
+      font-weight: 700; margin-top: 32px; transition: all 0.3s;
+    }
+    .cta-btn:hover { background: #B08D42; transform: translateY(-2px); }
+    .cta-btn.outline {
+      background: transparent; border: 1px solid #C5A55A; color: #C5A55A;
+    }
+    .cta-btn.outline:hover { background: #C5A55A; color: white; }
+    footer { text-align: center; padding: 32px; color: #8A8A8A; border-top: 1px solid rgba(0,0,0,0.05); }
+    @media (max-width: 768px) { .page-header h1 { font-size: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">PageVault</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="page-header">
+      <h1>Premium investment, premium returns</h1>
+      <p>For businesses that demand excellence.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h2>Silver</h2>
+        <div class="price">₹14,999 <small>/ page</small></div>
+        <ul class="features-list">
+          <li>1 premium landing page</li>
+          <li>Custom animations</li>
+          <li>Mobile-first design</li>
+          <li>Enquiry form</li>
+          <li>On-page SEO</li>
+          <li>2 revisions</li>
+        </ul>
+        <a href="contact.html" class="cta-btn outline">Choose Silver</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Requested</div>
+        <h2>Gold</h2>
+        <div class="price">₹24,999 <small>/ site</small></div>
+        <ul class="features-list">
+          <li>3 pages (Home, About, Contact)</li>
+          <li>3D & advanced animations</li>
+          <li>WhatsApp + Maps integration</li>
+          <li>Premium SEO</li>
+          <li>5 revisions</li>
+          <li>30-day support</li>
+        </ul>
+        <a href="contact.html" class="cta-btn">Choose Gold</a>
+      </div>
+      <div class="pricing-card">
+        <h2>Platinum</h2>
+        <div class="price">₹34,999 <small>/ site</small></div>
+        <ul class="features-list">
+          <li>Up to 5 custom pages</li>
+          <li>Booking / payment integration</li>
+          <li>Email marketing setup</li>
+          <li>Blog integration</li>
+          <li>Unlimited revisions</li>
+          <li>3 months support</li>
+        </ul>
+        <a href="contact.html" class="cta-btn outline">Choose Platinum</a>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 PageVault. Crafted for conversions.</footer>
+</body>
+</html>

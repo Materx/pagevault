@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageVault – Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FBF8F4; color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(251,248,244,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .navbar .container {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 32px;
+    }
+    .logo {
+      font-size: 1.8rem; font-weight: 800;
+      background: linear-gradient(135deg, #C5A55A, #E0C87A);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      color: #4A4A4A; text-decoration: none; font-weight: 500;
+      transition: color 0.2s; font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #C5A55A; }
+    .nav-cta {
+      background: #C5A55A; color: white; padding: 10px 24px;
+      border-radius: 50px; text-decoration: none; font-weight: 600;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: #B08D42; }
+    .page-header {
+      padding: 140px 0 60px; text-align: center;
+    }
+    .page-header h1 {
+      font-size: 3.5rem; font-weight: 800; letter-spacing: -1px;
+      color: #1A1A1A;
+    }
+    .page-header p { color: #6B6B6B; margin-top: 16px; font-weight: 500; }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 40px; padding-bottom: 80px;
+    }
+    .project-card {
+      background: white; border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 32px; overflow: hidden; transition: all 0.4s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(197,165,90,0.4);
+      box-shadow: 0 20px 40px rgba(197,165,90,0.1);
+    }
+    .project-mockup {
+      height: 260px; background: #F1ECE2;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .device-frame {
+      width: 85%; height: 85%; background: white;
+      border-radius: 24px; border: 1px solid #E5E0D5;
+      background-size: cover; background-position: top;
+    }
+    .project-info { padding: 28px 32px; }
+    .project-tag {
+      display: inline-block; background: rgba(197,165,90,0.1);
+      color: #C5A55A; padding: 6px 16px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .project-info h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; }
+    .project-info p { color: #6B6B6B; line-height: 1.7; margin-bottom: 24px; }
+    .project-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: white; border: 1px solid #C5A55A; color: #C5A55A;
+      padding: 12px 24px; border-radius: 50px; text-decoration: none;
+      font-weight: 600; transition: all 0.3s;
+    }
+    .project-cta:hover { background: #C5A55A; color: white; }
+    footer { text-align: center; padding: 32px; color: #8A8A8A; border-top: 1px solid rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container" style="padding:0 32px;">
+      <a href="index.html" class="logo">PageVault</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="page-header">
+      <h1>Our work speaks gold</h1>
+      <p>Click any project to explore a fully interactive demo.</p>
+    </div>
+    <div class="projects-grid">
+      <!-- Same 5 projects with updated image placeholders and details -->
+      <div class="project-card">
+        <div class="project-mockup">
+          <div class="device-frame" style="background-image: url('https://placehold.co/600x400/FBF8F4/C5A55A?text=Luxe+Salon');"></div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Beauty</span>
+          <h2>Luxe Salon</h2>
+          <p>High-end booking experience for a premium hair & beauty studio.</p>
+          <a href="#" class="project-cta" onclick="alert('Full interactive demo available for serious enquiries.')">View Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-mockup">
+          <div class="device-frame" style="background-image: url('https://placehold.co/600x400/FBF8F4/C5A55A?text=Brew+%26+Bean');"></div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Food & Beverage</span>
+          <h2>Brew & Bean</h2>
+          <p>Cozy cafe landing with digital menu and click-to-order CTAs.</p>
+          <a href="#" class="project-cta" onclick="alert('Full interactive demo available for serious enquiries.')">View Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-mockup">
+          <div class="device-frame" style="background-image: url('https://placehold.co/600x400/FBF8F4/C5A55A?text=FitCore+Gym');"></div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Fitness</span>
+          <h2>FitCore Gym</h2>
+          <p>Energetic fitness page with class schedules and membership tiers.</p>
+          <a href="#" class="project-cta" onclick="alert('Full interactive demo available for serious enquiries.')">View Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-mockup">
+          <div class="device-frame" style="background-image: url('https://placehold.co/600x400/FBF8F4/C5A55A?text=Saffron+Bistro');"></div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Restaurant</span>
+          <h2>Saffron Bistro</h2>
+          <p>Upscale restaurant with online reservations and chef specials.</p>
+          <a href="#" class="project-cta" onclick="alert('Full interactive demo available for serious enquiries.')">View Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-mockup">
+          <div class="device-frame" style="background-image: url('https://placehold.co/600x400/FBF8F4/C5A55A?text=Nest+Realty');"></div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Real Estate</span>
+          <h2>Nest Realty</h2>
+          <p>Property listing page with virtual tours and agent contact.</p>
+          <a href="#" class="project-cta" onclick="alert('Full interactive demo available for serious enquiries.')">View Demo →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 PageVault. Crafted for conversions.</footer>
+</body>
+</html>

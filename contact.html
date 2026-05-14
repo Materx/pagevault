@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageVault – Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FBF8F4; color: #1A1A1A; }
+    .container { max-width: 700px; margin: 0 auto; padding: 0 32px; }
+    .navbar {
+      position: fixed; top:0; left:0; right:0; background: rgba(251,248,244,0.85);
+      backdrop-filter: blur(20px); border-bottom:1px solid rgba(0,0,0,0.05); z-index:1000;
+    }
+    .navbar .container { display:flex; justify-content:space-between; align-items:center; padding:18px 32px; max-width:1280px; }
+    .logo { font-size:1.8rem; font-weight:800; background:linear-gradient(135deg,#C5A55A,#E0C87A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .nav-links { display:flex; gap:32px; align-items:center; }
+    .nav-links a { color:#4A4A4A; text-decoration:none; font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { color:#C5A55A; }
+    .nav-cta { background:#C5A55A; color:white; padding:10px 24px; border-radius:50px; font-weight:600; }
+    .page-header { padding:140px 0 40px; text-align:center; }
+    .page-header h1 { font-size:3rem; font-weight:800; color:#1A1A1A; }
+    .form-card {
+      background: white; border:1px solid rgba(0,0,0,0.06);
+      border-radius:32px; padding:48px; box-shadow:0 4px 20px rgba(0,0,0,0.03);
+      margin-bottom:80px;
+    }
+    label { display:block; font-weight:600; margin-bottom:8px; color:#4A4A4A; }
+    input, select, textarea {
+      width:100%; padding:15px 20px; background:#FBF8F4;
+      border:1px solid rgba(0,0,0,0.1); border-radius:16px; color:#1A1A1A;
+      font-family:inherit; font-weight:500; margin-bottom:24px; transition:0.3s; outline:none;
+    }
+    input:focus, select:focus, textarea:focus { border-color:#C5A55A; background:white; }
+    button {
+      width:100%; padding:18px; background:#C5A55A;
+      border:none; border-radius:16px; color:white; font-weight:700; font-size:1.1rem;
+      cursor:pointer; transition:0.3s;
+    }
+    button:hover { background:#B08D42; transform:translateY(-2px); }
+    .success-msg { display:none; background:rgba(197,165,90,0.1); border:1px solid #C5A55A; color:#1A1A1A; padding:16px; border-radius:14px; text-align:center; margin-top:24px; font-weight:600; }
+    footer { text-align:center; padding:32px; color:#8A8A8A; border-top:1px solid rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">PageVault</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html" class="nav-cta active">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="page-header">
+      <h1>Let's build your page</h1>
+    </div>
+    <form name="contact" method="POST" data-netlify="true" class="form-card" id="contactForm">
+      <input type="hidden" name="form-name" value="contact">
+      <label>Full Name *</label>
+      <input type="text" name="name" placeholder="John Doe" required>
+      <label>Email *</label>
+      <input type="email" name="email" placeholder="john@company.com" required>
+      <label>Company</label>
+      <input type="text" name="company" placeholder="Acme Inc.">
+      <label>Project Type *</label>
+      <select name="type" required>
+        <option value="" disabled selected>Select...</option>
+        <option>Landing Page</option>
+        <option>Full Website</option>
+        <option>Redesign</option>
+        <option>Other</option>
+      </select>
+      <label>Project Details *</label>
+      <textarea name="message" rows="5" placeholder="Goals, vibe, timeline..." required></textarea>
+      <button type="submit">Send Enquiry →</button>
+      <div class="success-msg" id="successMsg">✦ Thanks! We'll reply within 24h.</div>
+    </form>
+  </main>
+  <footer>© 2026 PageVault. Crafted for conversions.</footer>
+  <script>
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('successMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
+        .then(() => { msg.style.display = 'block'; form.reset(); setTimeout(() => msg.style.display = 'none', 6000); })
+        .catch(() => { msg.style.display = 'block'; form.reset(); setTimeout(() => msg.style.display = 'none', 6000); });
+    });
+  </script>
+</body>
+</html>
